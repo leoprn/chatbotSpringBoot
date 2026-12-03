@@ -4,7 +4,7 @@ API de chatbot construida con Spring Boot, arquitectura hexagonal y DDD táctico
 conversaciones persistentes por usuario contra un LLM servido localmente (LM Studio) a través
 de Spring AI, e incluye recordatorio y cierre automático por inactividad.
 
-- **Java 21** · **Spring Boot 4.2.0** · **Gradle 9.9.3**
+- **Java 25** · **Spring Boot 4.2.0** · **Gradle 9.9.3**
 - Un único bounded context: `conversation`
 - PostgreSQL en producción/local, H2 en tests
 - Documentación de API con OpenAPI/Swagger
@@ -42,7 +42,7 @@ de Spring AI, e incluye recordatorio y cierre automático por inactividad.
 
 | Componente | Versión / herramienta |
 |---|---|
-| Lenguaje | Java 21 |
+| Lenguaje | Java 25 |
 | Framework | Spring Boot 4.2.0 |
 | Build | Gradle 9.9.3 (wrapper incluido) |
 | Persistencia | Spring Data JPA + Hibernate, PostgreSQL |
@@ -292,11 +292,15 @@ y usan variables de entorno con valores por defecto.
 Se valida al arrancar que `nudge-after < close-after`, que las duraciones sean positivas y que
 `check-interval` sea de al menos 10 segundos.
 
+> Los archivos `.properties` se leen como ISO-8859-1, por eso los valores con acentos
+> (`¿`, `¡`, `á`) están escapados en Unicode (`\u00bf`, `\u00a1`, `\u00e1`).
+
 ## Cómo ejecutar
 
 ### Requisitos
 
-- JDK 21
+- JDK 25. El build usa un toolchain de Java 25 y el plugin Foojay Resolver
+  (`settings.gradle`), así que Gradle puede descargarlo automáticamente si no está instalado.
 - PostgreSQL accesible (o ajustar variables de entorno)
 - [LM Studio](https://lmstudio.ai/) con un modelo cargado y el servidor local escuchando en
   `http://localhost:1234/v1` (o apuntar `LM_STUDIO_BASE_URL` a otro proveedor compatible)
