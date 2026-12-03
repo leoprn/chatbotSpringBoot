@@ -1,0 +1,14 @@
+name: Crear conversación sin título
+description: >-
+  Usa un userId aleatorio para forzar una conversación nueva y comprobar
+  que el título por defecto es "Nueva conversación".
+method: POST
+url: "{{baseUrl}}/api/v1/conversations"
+
+headers:
+  X-User-Id: "{{$uuid}}"
+
+assert:
+  status: 201
+  body.title: "Nueva conversación"
+  body.status: ACTIVE

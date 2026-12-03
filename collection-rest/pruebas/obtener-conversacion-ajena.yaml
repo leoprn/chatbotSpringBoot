@@ -1,0 +1,14 @@
+name: Obtener conversación ajena
+description: >-
+  Usa el id de la conversación creada con userId, pero consulta con otherUserId.
+  La API responde 404 para no revelar que la conversación existe.
+  Requiere haber ejecutado antes "Crear conversación".
+method: GET
+url: "{{baseUrl}}/api/v1/conversations/{{conversationId}}"
+
+headers:
+  X-User-Id: "{{otherUserId}}"
+
+assert:
+  status: 404
+  body.title: "Conversación no encontrada"

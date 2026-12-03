@@ -1,0 +1,19 @@
+name: Crear conversación con título inválido
+description: El título supera los 120 caracteres y la API responde 400.
+method: POST
+url: "{{baseUrl}}/api/v1/conversations"
+
+headers:
+  Content-Type: application/json
+  X-User-Id: "{{$uuid}}"
+
+body:
+  type: json
+  content: |-
+    {
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+
+assert:
+  status: 400
+  body.title: "Error de validación"

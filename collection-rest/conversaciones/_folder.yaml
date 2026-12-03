@@ -1,0 +1,6 @@
+name: Conversaciones
+order:
+  - crear-conversacion
+  - listar-conversaciones
+  - obtener-conversacion
+  - enviar-mensaje

@@ -1,0 +1,11 @@
+name: Obtener conversación inexistente
+description: Un id aleatorio que no existe devuelve 404.
+method: GET
+url: "{{baseUrl}}/api/v1/conversations/{{$uuid}}"
+
+headers:
+  X-User-Id: "{{userId}}"
+
+assert:
+  status: 404
+  body.title: "Conversación no encontrada"

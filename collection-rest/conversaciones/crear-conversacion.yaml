@@ -1,0 +1,17 @@
+name: Crear conversación
+method: POST
+url: '{{baseUrl}}/api/v1/conversations'
+headers:
+  X-User-Id: '{{userId}}'
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Conversacion de bienvenida"
+    }
+postResponseScript: |
+  const body = ark.response.json();
+  if (body && body.id) {
+    ark.env.set("conversationId", body.id);
+  }

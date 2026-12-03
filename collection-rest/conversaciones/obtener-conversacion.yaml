@@ -1,0 +1,14 @@
+name: Obtener conversación
+description: >-
+  Devuelve la conversación con sus mensajes. Requiere haber ejecutado antes
+  "Crear conversación" para que conversationId tenga un id real.
+method: GET
+url: "{{baseUrl}}/api/v1/conversations/{{conversationId}}"
+
+headers:
+  X-User-Id: "{{userId}}"
+
+assert:
+  status: 200
+  body.id: { type: string }
+  body.messages: { type: array }

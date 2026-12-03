@@ -1,0 +1,12 @@
+name: Enviar mensaje
+method: POST
+url: '{{baseUrl}}/api/v1/conversations/{{conversationId}}/messages'
+headers:
+  Content-Type: application/json
+  X-User-Id: '{{userId}}'
+body:
+  type: json
+  content: |-
+    {
+      "content": "Hola como estas? podes navegar por internet?"
+    }

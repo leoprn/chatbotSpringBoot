@@ -1,0 +1,8 @@
+name: Crear conversación sin header
+description: Sin X-User-Id la API responde 400 con el título "Header requerido".
+method: POST
+url: "{{baseUrl}}/api/v1/conversations"
+
+assert:
+  status: 400
+  body.title: "Header requerido"

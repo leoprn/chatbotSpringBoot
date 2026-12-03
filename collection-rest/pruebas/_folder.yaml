@@ -1,0 +1,8 @@
+name: Pruebas de error
+order:
+  - crear-conversacion-sin-titulo
+  - crear-conversacion-titulo-invalido
+  - crear-conversacion-sin-header
+  - obtener-conversacion-inexistente
+  - obtener-conversacion-ajena
+  - enviar-mensaje-sin-header

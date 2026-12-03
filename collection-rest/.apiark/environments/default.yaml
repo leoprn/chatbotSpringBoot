@@ -1,0 +1,7 @@
+name: Default
+variables:
+  otherUserId: 22222222-2222-2222-2222-222222222222
+  userId: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+  baseUrl: http://localhost:8080
+  conversationId: 00000000-0000-0000-0000-000000000000
+scope: shared

@@ -1,0 +1,20 @@
+name: Enviar mensaje sin header
+description: >-
+  Sin X-User-Id la API responde 400 antes de procesar el mensaje.
+  Usa un id aleatorio para no depender de una conversación existente.
+method: POST
+url: "{{baseUrl}}/api/v1/conversations/{{$uuid}}/messages"
+
+headers:
+  Content-Type: application/json
+
+body:
+  type: json
+  content: |-
+    {
+      "content": "Hola"
+    }
+
+assert:
+  status: 400
+  body.title: "Header requerido"

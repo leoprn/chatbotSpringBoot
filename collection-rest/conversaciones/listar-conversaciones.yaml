@@ -1,0 +1,10 @@
+name: Listar conversaciones
+description: Devuelve solo las conversaciones del usuario indicado en X-User-Id.
+method: GET
+url: "{{baseUrl}}/api/v1/conversations"
+
+headers:
+  X-User-Id: "{{userId}}"
+
+assert:
+  status: 200
