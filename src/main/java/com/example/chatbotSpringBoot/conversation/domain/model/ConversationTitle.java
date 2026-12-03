@@ -4,7 +4,7 @@ import com.example.chatbotSpringBoot.conversation.domain.exception.InvalidConver
 
 public record ConversationTitle(String value) {
 
-    public static final int MAX_LENGTH = 120;
+    public static final int MAX_LENGTH = 30;
     public static final String DEFAULT_TITLE = "Nueva conversación";
 
     public ConversationTitle {

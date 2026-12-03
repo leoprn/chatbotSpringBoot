@@ -6,7 +6,6 @@ import com.example.chatbotSpringBoot.conversation.domain.exception.ConcurrentCon
 import com.example.chatbotSpringBoot.conversation.domain.model.Conversation;
 import com.example.chatbotSpringBoot.conversation.domain.model.ConversationTitle;
 import com.example.chatbotSpringBoot.conversation.domain.port.out.ConversationRepository;
-import jakarta.validation.Valid;
 
 import java.time.Clock;
 import java.util.Objects;
@@ -25,7 +24,7 @@ public class CreateConversationService implements CreateConversationUseCase {
     }
 
     @Override
-    public Conversation execute(@Valid CreateConversationCommand command) {
+    public Conversation execute(CreateConversationCommand command) {
           return conversationRepository.findActiveByUserId(command.userId())
                 .orElseGet(() -> createOrReturnConcurrentWinner(command));
     }

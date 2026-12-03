@@ -111,7 +111,9 @@ public class ConversationController {
     ) {
 
         Conversation created = createConversationUseCase.execute(
-                new CreateConversationCommand(new UserId(userId), request!= null ? request.title() : null)
+                new CreateConversationCommand(
+                    new UserId(userId), request!= null ? request.title() : null
+                )
         );
 
         URI location = ServletUriComponentsBuilder
