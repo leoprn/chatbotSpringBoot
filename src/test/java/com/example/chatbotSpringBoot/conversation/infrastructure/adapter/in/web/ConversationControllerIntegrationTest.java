@@ -120,8 +120,8 @@ class ConversationControllerIntegrationTest {
     }
 
     @Test
-    void shouldReturn400WhenTitleExceeds120Characters() throws Exception {
-        String tooLongTitle = "x".repeat(121);
+    void shouldReturn400WhenTitleExceedsMaxLength() throws Exception {
+        String tooLongTitle = "x".repeat(ConversationTitle.MAX_LENGTH + 1);
 
         mockMvc.perform(post("/api/v1/conversations")
                         .header(USER_ID_HEADER, UUID.randomUUID())

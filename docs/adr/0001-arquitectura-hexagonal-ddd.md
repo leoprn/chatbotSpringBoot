@@ -2,7 +2,6 @@
 
 - **Estado**: Accepted
 - **Fecha**: 2026-12-02
-- **Actualizado**: 2026-12-03 — se añaden el fundamento bibliográfico y la trazabilidad de la estructura
 - **Decisores**: equipo de `chatbotSpringBoot`
 
 ## Contexto

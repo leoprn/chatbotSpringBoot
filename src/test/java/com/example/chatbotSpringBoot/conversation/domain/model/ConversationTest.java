@@ -34,7 +34,7 @@ class ConversationTest {
 
         assertThatThrownBy(() -> ConversationTitle.of(tooLongTitle))
                 .isInstanceOf(InvalidConversationException.class)
-                .hasMessageContaining("120");
+                .hasMessageContaining(String.valueOf(ConversationTitle.MAX_LENGTH));
     }
 
     @Test
